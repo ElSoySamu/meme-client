@@ -1,20 +1,20 @@
 {
-    "name": "Selvania-Launcher",
-    "preductname": "Selvania Launcher",
-    "version": "2.2.2",
-    "description": "Launcher Mincraft pour le serveur Selvania",
+    "name": "Meme-Client",
+    "preductname": "Meme-Client",
+    "version": "1.0.0",
+    "description": "Launcher oficial de Meme Studio para sus eventos.",
     "main": "src/app.js",
     "author": {
-        "name": "luuxis, Inc.",
+        "name": "luuxis, SebasOwO, Inc.",
         "email": "contact@luuxis.fr",
         "url": "https://github.com/luuxis"
     },
-    "url": "http://luuxcraft.fr/api/user/bb8f5247-1d38-41bb-ab6d-3200471a06b2",
+    "url": "https://sebasoowo.github.io/tunkilauncher/",
     "scripts": {
         "start": "cross-env-shell NODE_ENV=dev electron .",
         "dev": "cross-env-shell DEV_TOOL=open nodemon --exec npm start",
         "build": "node build.js --obf=true --build=platform",
-        "icon": "node build.js --icon"
+        "icon": "node build.js --icon=https://raw.githubusercontent.com/ElSoySamu/Meme-Client/refs/heads/master/src/logomeme.png"
     },
     "license": "CCANC",
     "nodemonConfig": {
@@ -22,23 +22,25 @@
         "ignore": "**/test"
     },
     "dependencies": {
-        "electron-store": "^8.2.0",
-        "electron-updater": "^6.7.3",
-        "minecraft-java-core": "^4.2.5",
+        "discord-rpc": "^4.0.1",
+        "electron-updater": "^6.1.8",
+        "minecraft-java-core": "^4.1.4",
+        "node-abi": "^4.14.0",
+        "node-bdd": "^2.0.4",
         "node-fetch": "^2.7.0",
         "xml-js": "^1.6.11"
     },
     "devDependencies": {
-        "cross-env": "^10.1.0",
-        "electron": "^40.0.0",
+        "cross-env": "^7.0.3",
+        "electron": "^38.0.0",
         "electron-builder": "^26.0.12",
-        "javascript-obfuscator": "^5.1.0",
-        "jimp": "^1.6.0",
-        "nodemon": "^3.1.11",
+        "javascript-obfuscator": "^4.1.0",
+        "jimp": "^0.22.12",
+        "nodemon": "^3.1.2",
         "png2icons": "^2.0.1"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/luuxis/Selvania-Launcher.git"
+        "url": "git+https://github.com/ElSoySamu/meme-client.git"
     }
 }

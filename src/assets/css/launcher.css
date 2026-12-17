@@ -94,7 +94,7 @@ input::-webkit-inner-spin-button {
     width: 14px;
     height: 14px;
     font-size: 14px;
-    color: #f8f9f9;
+    color: #00f7ff;
 }
 
 .darwin-icon-minimize,
@@ -119,7 +119,7 @@ input::-webkit-inner-spin-button {
 }
 
 .darwin-icon-minimize:before {
-    background: #ffbd2e;
+    background: #2ee7ff;
 }
 
 .darwin-icon-close:before {

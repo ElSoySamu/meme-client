@@ -1,8 +1,8 @@
 .global {
-    --element-color: #00bd7a;
+    --element-color: #00cbf8;
     --transition: all 0.5s cubic-bezier(1, 0.46, 0, 1.29);
     --dark-color: #292929;
-    --light-color: rgb(245, 245, 245);
+    --light-color: #292929;
 }
 
 .dark {
@@ -16,7 +16,7 @@
 
 .light {
     --color: #151515;
-    --background: rgb(245, 245, 245);
+    --background: rgb(91, 186, 253);
     --background-element: #c2c2c2;
     --background-transparent: rgba(204, 204, 204, 0.8);
     --shadow: rgba(208, 208, 208, 0.7);
