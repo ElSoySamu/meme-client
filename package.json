@@ -1,7 +1,7 @@
 {
     "name": "Meme-Client",
     "preductname": "Meme-Client",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Launcher oficial de Meme Studio para sus eventos.",
     "main": "src/app.js",
     "author": {
@@ -9,7 +9,7 @@
         "email": "contact@luuxis.fr",
         "url": "https://github.com/luuxis"
     },
-    "url": "https://sebasoowo.github.io/tunkilauncher/",
+    "url": "http://149.202.84.78:8017/meme-client/",
     "scripts": {
         "start": "cross-env-shell NODE_ENV=dev electron .",
         "dev": "cross-env-shell DEV_TOOL=open nodemon --exec npm start",

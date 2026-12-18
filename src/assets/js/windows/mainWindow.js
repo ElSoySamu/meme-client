@@ -10,7 +10,7 @@ const pkg = require("../../../../package.json");
 
 // ========== Discord RPC ==========
 const RPC = require("discord-rpc");
-const clientId = "1435373934194458666"; // Tu ID de Discord App
+const clientId = "1583610581691277324"; // Tu ID de Discord App
 const rpc = new RPC.Client({ transport: "ipc" });
 let startTimestamp = new Date();
 
@@ -18,8 +18,8 @@ function setActivity(details, state) {
   rpc.setActivity({
     details: details,
     state: state,
-    largeImageKey: "launcher_tunki_logo", // tu imagen en Discord Dev Portal
-    largeImageText: "Tunki Launcher",
+    largeImageKey: "logomeme", // tu imagen en Discord Dev Portal
+    largeImageText: "Meme Client",
     startTimestamp,
     instance: false
   });
@@ -27,7 +27,7 @@ function setActivity(details, state) {
 
 RPC.register(clientId);
 rpc.on("ready", () => {
-  setActivity("En el panel principal", "By Sebasowo");
+  setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
 });
 rpc.login({ clientId }).catch(console.error);
 
@@ -48,7 +48,7 @@ function destroyWindow() {
 function createWindow() {
   destroyWindow();
   mainWindow = new BrowserWindow({
-    title: pkg.productname || "Tunki Launcher",
+    title: pkg.productname || "Meme Client",
     width: 1280,
     height: 720,
     minWidth: 980,
@@ -77,9 +77,9 @@ function createWindow() {
   // Escucha eventos del renderer (instancia iniciada/cerrada)
   ipcMain.on("update-rpc", (event, instanceName) => {
     if (instanceName) {
-      setActivity(`Jugando: ${instanceName}`, "By Sebasowo");
+      setActivity(`Jugando: ${instanceName}`, "Launcher hecho por @SebasOwO.YML");
     } else {
-      setActivity("En el panel principal", "By Sebasowo");
+      setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
     }
   });
 }

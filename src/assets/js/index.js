@@ -30,9 +30,9 @@ class Splash {
 
     async startAnimation() {
         let splashes = [
-            { "message": "Tunki Launcher", "author": "Sebas_owo1" },
-            { "message": "Tunki Launcher", "author": "Sebas_owo1" },
-            { "message": "Tunki Launcher", "author": "Sebas_owo1" }
+            { "message": "Meme Client", "author": "@SebasOwO.YML" },
+            { "message": "Meme Client", "author": "@SebasOwO.YML" },
+            { "message": "Meme Client", "author": "@SebasOwO.YML" }
         ];
         let splash = splashes[Math.floor(Math.random() * splashes.length)];
         this.splashMessage.textContent = splash.message;
