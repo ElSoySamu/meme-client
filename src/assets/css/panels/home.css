@@ -586,3 +586,246 @@
     opacity: 0.65;
     filter: grayscale(0.45);
 }
+
+.launch-progress-wrap {
+    width: 320px;
+    margin: 10px auto 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 12px;
+}
+.launch-progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.launch-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+}
+.launch-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #3b82f6;
+    transition: width 0.2s ease;
+}
+
+.instance-bg-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 0;
+}
+
+.instance-bg-media.is-active {
+    opacity: 1;
+}
+
+.home .container,
+.home-panel .container {
+    position: relative;
+    z-index: 1;
+}
+
+.play-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.play-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.play-instance.is-locked {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.launch-progress-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: calc(100px + 12px); /* Ajusta 100px según la altura de tu barra inferior / botón Jugar */
+    transform: translateX(-50%);
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(15, 18, 26, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #f3f4f6;
+    font-size: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+}
+
+.launch-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+#launch-progress-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#launch-progress-percent {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.launch-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+}
+
+.launch-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    transition: width 0.2s ease;
+}
+
+.instance-music-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 12px;
+}
+
+.logs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-right: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(20, 22, 30, 0.85);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.logs-btn:hover {
+    background: rgba(45, 50, 68, 0.95);
+}
+
+.instance-logs-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(460px, 92vw);
+    height: 100vh;
+    background: rgba(13, 15, 22, 0.97);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.55);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+}
+
+.instance-logs-drawer.is-open {
+    transform: translateX(0);
+}
+
+.instance-logs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.instance-logs-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.instance-logs-clear,
+.instance-logs-close {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.instance-logs-body {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+    margin: 0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #d8dee9;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.play-controls,
+.bottom-bar,
+.home-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.play-instance {
+    margin: 0 auto;
+}
+
+.logs-btn {
+    position: relative;
+    z-index: 2;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Si .settings-btn está flotando a la derecha en tu CSS actual, agrupa ambos */
+.settings-btn {
+    position: relative;
+    z-index: 2;
+}

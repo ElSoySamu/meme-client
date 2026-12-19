@@ -13,20 +13,27 @@ const RPC = require("discord-rpc");
 const clientId = "1583610581691277324"; // Tu ID de Discord App
 const rpc = new RPC.Client({ transport: "ipc" });
 let startTimestamp = new Date();
+let rpcReady = false;
 
-function setActivity(details, state) {
-  rpc.setActivity({
-    details: details,
-    state: state,
-    largeImageKey: "logomeme", // tu imagen en Discord Dev Portal
-    largeImageText: "Meme Client",
-    startTimestamp,
-    instance: false
-  });
+function setActivity(details, state, extra = {}) {
+  if (!rpcReady) return;
+  try {
+    const res = rpc.setActivity({
+      details,
+      state,
+      largeImageKey: "logomeme", // tu imagen en Discord Dev Portal
+      largeImageText: "Meme Client",
+      startTimestamp,
+      instance: false,
+      ...extra
+    });
+    if (res && typeof res.catch === "function") res.catch(() => {});
+  } catch {}
 }
 
 RPC.register(clientId);
 rpc.on("ready", () => {
+  rpcReady = true;
   setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
 });
 rpc.login({ clientId }).catch(console.error);
@@ -75,11 +82,36 @@ function createWindow() {
   });
 
   // Escucha eventos del renderer (instancia iniciada/cerrada)
-  ipcMain.on("update-rpc", (event, instanceName) => {
-    if (instanceName) {
-      setActivity(`Jugando: ${instanceName}`, "Launcher hecho por @SebasOwO.YML");
-    } else {
+  ipcMain.on("update-rpc", (event, payload) => {
+    if (!payload) {
       setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
+      return;
+    }
+
+    if (typeof payload === "string") {
+      const instanceName = payload.trim();
+      if (instanceName) {
+        setActivity(`Jugando: ${instanceName}`, "Launcher hecho por @SebasOwO.YML");
+      } else {
+        setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
+      }
+      return;
+    }
+
+    const instanceName = String(payload.instance || payload.instanceName || "").trim();
+    const phase = payload.phase || "playing";
+    if (!instanceName) {
+      setActivity("En el panel principal", "Launcher hecho por @SebasOwO.YML");
+      return;
+    }
+
+    if (phase === "launching") {
+      setActivity(`Iniciando: ${instanceName}`, "Launcher hecho por @SebasOwO.YML");
+    } else if (phase === "idle") {
+      setActivity(`Viendo: ${instanceName}`, "En el panel principal");
+    } else {
+      startTimestamp = payload.startTimestamp ? new Date(payload.startTimestamp) : new Date();
+      setActivity(`Jugando: ${instanceName}`, "Launcher hecho por @SebasOwO.YML");
     }
   });
 }
