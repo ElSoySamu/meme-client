@@ -1,14 +1,81 @@
 .home .container {
+    position: relative;
+    overflow: hidden;
     display: flex;
     height: 100%;
     flex-direction: column;
     align-items: center;
+    background: transparent !important;
+}
+
+.instance-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.instance-bg-img,
+.instance-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.instance-bg-img.is-active,
+.instance-bg-video.is-active {
+    opacity: 1;
+}
+
+.instance-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 13, 20, 0.22) 0%, rgba(11, 13, 20, 0.72) 100%);
+}
+
+.home .container > :not(.instance-bg-layer):not(.instance-popup) {
+    position: relative;
+    z-index: 1;
+}
+
+.instance-music-widget {
+    position: absolute !important;
+    top: 1rem;
+    right: 1.25rem;
+    z-index: 25 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    background: var(--background-transparent);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    color: var(--color);
+    font-size: 0.85rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.instance-music-slider {
+    width: 92px;
+    cursor: pointer;
+    accent-color: var(--element-color);
+}
+
+.instance-music-label {
+    min-width: 34px;
+    text-align: right;
+    font-weight: 700;
 }
 
 /*******************************************************************************
- *                                                                             *
- * Status server                                                               *
- *                                                                             *
+-                                                                             *
+- Status server                                                               *
+-                                                                             *
  ******************************************************************************/
 
 .status-server {
@@ -80,9 +147,9 @@
 }
 
 /*******************************************************************************
- *                                                                             *
- * news server                                                                 *
- *                                                                             *
+-                                                                             *
+- news server                                                                 *
+-                                                                             *
  ******************************************************************************/
 
 .new-tab {
@@ -140,13 +207,11 @@
     padding: 0 1.5rem;
     padding-bottom: 1rem;
     font-size: 1.2rem;
-
 }
 
 .news-content .bbWrapper p {
     font-weight: 100;
     margin: 0;
-
 }
 
 .news-content .bbWrapper .news-author {
@@ -159,11 +224,10 @@
     font-weight: 700;
 }
 
-
 /*******************************************************************************
- *                                                                             *
- * social server                                                               *
- *                                                                             *
+-                                                                             *
+- social server                                                               *
+-                                                                             *
  ******************************************************************************/
 
 .social-tab {
@@ -204,9 +268,9 @@
 }
 
 /*******************************************************************************
- *                                                                             *
- * sidebar                                                                     *
- *                                                                             *
+-                                                                             *
+- sidebar                                                                     *
+-                                                                             *
  ******************************************************************************/
 
 .sidebar {
@@ -228,7 +292,7 @@
 }
 
 .player-head {
-    background: url('../../images/default/setve.png'), no-repeat;
+    background: url('../../images/default/setve.png') no-repeat;
     background-size: cover;
     image-rendering: pixelated;
     transition: var(--transition);
@@ -276,8 +340,8 @@
     display: flex;
     align-items: center;
     position: absolute;
-    right: -3;
-    top: -2;
+    right: -3px;
+    top: -2px;
     color: var(--element-color);
     font-size: 1rem;
     height: calc(100% - 1px);
@@ -324,23 +388,34 @@
 }
 
 .instance-popup {
-    position: absolute;
+    position: fixed;
+    inset: 0;
     display: none;
     width: 100%;
     height: 100%;
     background: #000000b3;
-    z-index: 10;
+    z-index: 999;
+    pointer-events: auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+    -webkit-app-region: no-drag;
+}
+
+.instance-popup,
+.instance-popup * {
+    pointer-events: auto;
 }
 
 .instances-tab {
     position: relative;
+    z-index: 1000;
+    pointer-events: auto;
     background: var(--background);
     border-radius: 10px;
     padding: 1rem 3rem;
+    -webkit-app-region: no-drag;
 }
 
 .close-popup {
@@ -362,6 +437,11 @@
 }
 
 .instance-elements {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem 0.55rem 1.2rem;
     background: var(--background-element);
     text-align: center;
     border-radius: 10px;
@@ -378,3 +458,131 @@
     background: var(--element-color);
 }
 
+.instance-element-label {
+    flex: 1;
+    text-align: center;
+}
+
+.remove-instance-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.remove-instance-btn:hover {
+    background: #ef4444;
+}
+
+.add-instance-card {
+    margin-top: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+    color: #062033;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.32);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.add-instance-card:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.add-instance-form {
+    position: relative;
+    z-index: 1001;
+    pointer-events: auto;
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.instance-code-input {
+    position: relative;
+    z-index: 1002;
+    pointer-events: auto;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-app-region: no-drag;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid #38bdf8;
+    background: var(--background-element);
+    color: var(--color);
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.add-instance-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.confirm-code-btn,
+.cancel-code-btn {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.confirm-code-btn {
+    background: #38bdf8;
+    color: #062033;
+}
+
+.cancel-code-btn {
+    background: var(--shadow);
+    color: var(--color);
+}
+
+.add-instance-msg {
+    font-size: 0.9rem;
+    min-height: 1.1rem;
+    color: #7dd3fc;
+}
+
+.empty-instances-msg {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: var(--background-element);
+    color: var(--color);
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.instance-lock-badge {
+    margin-left: 0.45rem;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.instance-elements.is-locked {
+    opacity: 0.85;
+}
+
+.play-instance.is-locked,
+.play-instance.is-locked .play-btn {
+    cursor: not-allowed;
+    opacity: 0.65;
+    filter: grayscale(0.45);
+}
